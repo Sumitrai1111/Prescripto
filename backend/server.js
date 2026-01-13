@@ -18,7 +18,7 @@ app.use(express.urlencoded({ extended: true }));
 
 //Default Route
 app.get("/", (req, res) => {
-  res.send("Hello Forever App.");
+  res.send("Hello Prescripto App.");
 });
 
 //Api endpoint
