@@ -1,0 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Prata&display=swap");
+@import "tailwindcss";
+
+* {
+  font-family: Outfit;
+}
+
+a.active hr {
+  display: block;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 740px) {
+  .active p {
+    color: white;
+    background: #5f6fff;
+  }
+}
