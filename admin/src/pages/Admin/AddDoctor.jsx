@@ -40,16 +40,13 @@ const AddDoctor = () => {
         "address",
         JSON.stringify({ line1: address1, line2: address2 })
       );
-      //console.log fromData
-      // formData.forEach((value, key) => {
-      //   console.log(`${key}:${value}`);
-      // });
 
       const { data } = await axios.post(
         backendUrl + "/api/admin/add-doctor",
         formData,
         { headers: { adminToken } }
       );
+
       if (data.success) {
         toast.success(data.message);
         setDocImg(false);
@@ -71,9 +68,13 @@ const AddDoctor = () => {
   };
 
   return (
-    <form onSubmit={onSubmitHandler} className="m-5 w-full">
+    <form
+      onSubmit={onSubmitHandler}
+      className="w-full px-3 sm:px-4 md:px-5 lg:px-0 overflow-x-hidden"
+    >
       <p className="mb-3 text-lg font-medium">Add Doctor</p>
-      <div className="bg-white px-8 py-8 border rounded w-full max-w-4xl max-h-[80vh] overflow-y-scroll">
+
+      <div className="bg-white px-4 sm:px-6 md:px-8 py-6 border rounded w-full max-w-4xl max-h-[80vh] overflow-y-auto">
         <div className="flex items-center gap-4 mb-8 text-gray-500">
           <label htmlFor="doc-img">
             <img
@@ -92,6 +93,7 @@ const AddDoctor = () => {
             Upload doctor <br /> picture
           </p>
         </div>
+
         <div className="flex flex-col lg:flex-row items-start gap-10 text-gray-600">
           <div className="w-full lg:flex-1 flex flex-col gap-4">
             <div className="flex1 flex flex-col gap-1">
@@ -105,6 +107,7 @@ const AddDoctor = () => {
                 required
               />
             </div>
+
             <div className="flex1 flex flex-col gap-1">
               <p>Doctor Email</p>
               <input
@@ -116,6 +119,7 @@ const AddDoctor = () => {
                 required
               />
             </div>
+
             <div className="flex1 flex flex-col gap-1">
               <p>Doctor Password</p>
               <input
@@ -127,6 +131,7 @@ const AddDoctor = () => {
                 required
               />
             </div>
+
             <div className="flex1 flex flex-col gap-1">
               <p>Experience</p>
               <select
@@ -146,6 +151,7 @@ const AddDoctor = () => {
                 <option value="10 Year">10 Year</option>
               </select>
             </div>
+
             <div className="flex1 flex flex-col gap-1">
               <p>Fees</p>
               <input
@@ -158,6 +164,7 @@ const AddDoctor = () => {
               />
             </div>
           </div>
+
           <div className="w-full lg:flex-1 flex-col gap-4">
             <div className="flex1 flex flex-col gap-1">
               <p>Speciality</p>
@@ -174,6 +181,7 @@ const AddDoctor = () => {
                 <option value="Gastroenterologist">Gastroenterologist</option>
               </select>
             </div>
+
             <div className="flex1 flex flex-col gap-1">
               <p>Education</p>
               <input
@@ -185,6 +193,7 @@ const AddDoctor = () => {
                 required
               />
             </div>
+
             <div className="flex1 flex flex-col gap-1">
               <p>Address</p>
               <input
@@ -206,6 +215,7 @@ const AddDoctor = () => {
             </div>
           </div>
         </div>
+
         <div>
           <p className="mt-4 mb-2">About Doctor</p>
           <textarea
@@ -213,10 +223,11 @@ const AddDoctor = () => {
             onChange={(e) => setAbout(e.target.value)}
             className="w-full px-4 pt-2 border rounded"
             placeholder="write about doctor"
-            row={5}
+            rows={5}
             required
           />
         </div>
+
         <button
           type="submit"
           className="bg-[#5F6FFF] px-10 py-3 mt-4 text-white rounded-full cursor-pointer active:opacity-[0.9]"
@@ -229,3 +240,4 @@ const AddDoctor = () => {
 };
 
 export default AddDoctor;
+
